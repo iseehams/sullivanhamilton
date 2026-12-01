@@ -128,19 +128,15 @@
 <footer id="Contact">
   <div class="social">
     <a href="https://www.linkedin.com/in/hams-li/" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="ico" style="--ico:url(icons/linkedin.svg)"></span></a>
-    <a href="https://x.com/hams" target="_blank" rel="noopener" aria-label="X (formerly Twitter)"><span class="ico" style="--ico:url(icons/x.svg)"></span></a>
+    <a href="https://x.com/hams" target="_blank" rel="noopener" aria-label="Twitter"><span class="ico" style="--ico:url(icons/twitter.svg)"></span></a>
   </div>
-  <div class="theme" role="group" aria-label="Color theme">
-    <button type="button" data-set="light" aria-label="Light mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
-    <button type="button" data-set="dark" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a.6.6 0 0 0-.8-.7A9.5 9.5 0 1 0 21.2 15.4a.6.6 0 0 0-.7-.8z"/></svg></button>
-  </div>
+  <button type="button" class="theme" aria-label="Switch to dark mode"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a.6.6 0 0 0-.8-.7A9.5 9.5 0 1 0 21.2 15.4a.6.6 0 0 0-.7-.8z"/></svg></button>
 </footer>
 <script>
-(function(){var r=document.documentElement,m=matchMedia("(prefers-color-scheme: dark)"),k="theme";
+(function(){var r=document.documentElement,m=matchMedia("(prefers-color-scheme: dark)"),k="theme",btn=document.querySelector("button.theme");
 function cur(){var s=null;try{s=localStorage.getItem(k)}catch(e){}return s==="light"||s==="dark"?s:(m.matches?"dark":"light")}
-function sync(){var c=cur();document.querySelectorAll(".theme button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.set===c)})}
-function apply(s){if(s){r.setAttribute("data-theme",s);try{localStorage.setItem(k,s)}catch(e){}}sync()}
-document.querySelectorAll(".theme button").forEach(function(b){b.addEventListener("click",function(){apply(b.dataset.set)})});
+function sync(){var c=cur();btn.setAttribute("data-mode",c);btn.setAttribute("aria-label","Switch to "+(c==="dark"?"light":"dark")+" mode")}
+btn.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem(k,n)}catch(e){}sync()});
 m.addEventListener&&m.addEventListener("change",sync);sync()})();
 </script>
 </body>

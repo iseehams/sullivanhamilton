@@ -27,11 +27,13 @@ td{padding:6px 16px 6px 0;vertical-align:top}
 td:nth-child(1){color:var(--pure);font-weight:400}
 tbody tr:hover td{background:var(--row-hover)}
 footer{margin:0 var(--gutter);padding:48px 0 56px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.social,.theme{display:flex;align-items:center;gap:8px}
-footer a,.theme button{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-10px;padding:0;border:0;background:none;color:var(--pure);opacity:.6;cursor:pointer;transition:opacity .15s}
-footer a:hover,footer a:focus-visible,.theme button:hover,.theme button:focus-visible,.theme button[aria-pressed=true]{opacity:1}
+.social{display:flex;align-items:center;gap:8px}
+footer a,button.theme{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-10px;padding:0;border:0;background:none;color:var(--pure);opacity:.6;cursor:pointer;transition:opacity .15s}
+footer a:hover,footer a:focus-visible,button.theme:hover,button.theme:focus-visible{opacity:1}
 .ico{display:block;width:24px;height:24px;background-color:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
-.theme svg{width:24px;height:24px}
+button.theme svg{width:24px;height:24px}
+button.theme .i-moon,button.theme[data-mode=dark] .i-sun{display:none}
+button.theme[data-mode=dark] .i-moon{display:block}
 :focus-visible{outline:2px solid var(--pure);outline-offset:3px}
 @media (max-width:900px){.intro h1{font-size:52px;line-height:60px}.exp{grid-template-columns:repeat(2,1fr)}.block{grid-template-columns:1fr;gap:28px}}
 @media (max-width:600px){.intro h1{font-size:32px;line-height:42px}h2{font-size:18px;line-height:28px}.block{padding:24px 0}.exp li,.bio p{font-size:18px;line-height:28px}table{font-size:18px;line-height:28px}th{font-size:18px}footer{padding:8px 0 40px}:root{--gutter:6%}.exp{grid-template-columns:1fr;gap:28px}.intro{padding:14% 0 10%}table,thead,tbody,tr,th,td{display:block}table{min-width:0}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}tr{display:block;padding:14px 0}td{width:auto!important;padding:0;border:0;line-height:28px;font-size:18px}td:nth-child(1){color:var(--pure)}td:nth-child(2){margin-top:2px;opacity:.8}tbody tr:hover td{background:none}.table-wrap{overflow:visible}}
