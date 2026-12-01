@@ -17,9 +17,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
 <meta name="theme-color" content="#fcfbf4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#161311" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
@@ -125,8 +126,22 @@
 </main>
 
 <footer id="Contact">
-  <a href="https://www.linkedin.com/in/hams-li/" target="_blank" rel="noopener">LinkedIn</a>
-  <a href="https://x.com/hams" target="_blank" rel="noopener">Twitter</a>
+  <div class="social">
+    <a href="https://www.linkedin.com/in/hams-li/" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="ico" style="--ico:url(icons/linkedin.svg)"></span></a>
+    <a href="https://x.com/hams" target="_blank" rel="noopener" aria-label="X (formerly Twitter)"><span class="ico" style="--ico:url(icons/x.svg)"></span></a>
+  </div>
+  <div class="theme" role="group" aria-label="Color theme">
+    <button type="button" data-set="light" aria-label="Light mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+    <button type="button" data-set="dark" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a.6.6 0 0 0-.8-.7A9.5 9.5 0 1 0 21.2 15.4a.6.6 0 0 0-.7-.8z"/></svg></button>
+  </div>
 </footer>
+<script>
+(function(){var r=document.documentElement,m=matchMedia("(prefers-color-scheme: dark)"),k="theme";
+function cur(){var s=null;try{s=localStorage.getItem(k)}catch(e){}return s==="light"||s==="dark"?s:(m.matches?"dark":"light")}
+function sync(){var c=cur();document.querySelectorAll(".theme button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.set===c)})}
+function apply(s){if(s){r.setAttribute("data-theme",s);try{localStorage.setItem(k,s)}catch(e){}}sync()}
+document.querySelectorAll(".theme button").forEach(function(b){b.addEventListener("click",function(){apply(b.dataset.set)})});
+m.addEventListener&&m.addEventListener("change",sync);sync()})();
+</script>
 </body>
 </html>
